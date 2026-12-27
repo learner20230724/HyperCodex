@@ -511,6 +511,14 @@ public class Manager
         public DateTime CardNextExpiry = DateTime.MinValue;
         public DateTime Fetched = DateTime.MinValue;
     }
+
+    // 不续费账号的 access 实际在 cancels_at 结束，expires_at 可能晚于真正失效时间。
+    public static DateTime EffectiveSubscriptionEnd(DateTime expiresAt, DateTime cancelsAt, bool willRenew)
+    {
+        if (expiresAt == DateTime.MinValue) return cancelsAt;
+        if (!willRenew && cancelsAt != DateTime.MinValue && cancelsAt < expiresAt) return cancelsAt;
+        return expiresAt;
+    }
     readonly Dictionary<string, SubInfo> subCache = new();
 
     public SubInfo GetSubInfo(string slot) => subCache.TryGetValue(slot, out var si) ? si : null;
@@ -555,11 +563,16 @@ public class Manager
             var las = entry != null && entry.ContainsKey("last_active_subscription") ? Json.Map(entry["last_active_subscription"]) : null;
             if (ent != null)
             {
+                DateTime expiresAt = DateTime.MinValue, cancelsAt = DateTime.MinValue;
                 var exp = Json.Str(ent, "expires_at");
                 if (!string.IsNullOrEmpty(exp) && DateTime.TryParse(exp, null, System.Globalization.DateTimeStyles.RoundtripKind, out var dt))
-                    si.Expires = dt.ToLocalTime();
+                    expiresAt = dt.ToLocalTime();
+                var cancel = Json.Str(ent, "cancels_at");
+                if (!string.IsNullOrEmpty(cancel) && DateTime.TryParse(cancel, null, System.Globalization.DateTimeStyles.RoundtripKind, out var cdt))
+                    cancelsAt = cdt.ToLocalTime();
                 si.Active = Json.Bool(ent, "has_active_subscription");
                 si.WillRenew = las != null ? Json.Bool(las, "will_renew") : Json.Bool(ent, "will_renew");
+                si.Expires = EffectiveSubscriptionEnd(expiresAt, cancelsAt, si.WillRenew);
                 si.Fetched = DateTime.UtcNow;
             }
         }

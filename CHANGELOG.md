@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.11] - 2026-12-27
+
+### Fixed
+- **取消续费后到期时间仍显示偏晚**：非自动续费账号改为优先采用更早的 `cancels_at` 作为实际到期时间，避免 `expires_at` 晚于真实失效时间而误判额度仍可用；订阅已失效且不续费时会员栏直接显示「已过期」。
+- 新增 `EffectiveSubscriptionEnd` 边界单测，覆盖取消时间更早、续费忽略取消时间、取消/到期缺失等场景。
+
 ## [0.5.10] - 2026-12-26
 
 - 本地开发直接调试项目。图形界面与命令行共用仓库根目录的白名单、账号数据和单实例锁。

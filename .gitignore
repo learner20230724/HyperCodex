@@ -22,6 +22,8 @@ accounts.json
 auth.json*
 settings.json
 session-whitelist.json
+session-whitelist*.json
+!session-whitelist.example.json
 *.prev.json
 global-state*.json
 gateway.json*

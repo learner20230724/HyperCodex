@@ -140,6 +140,21 @@ public class CoreTests : IDisposable
     public void EffectiveP5Used_WeeklyExhaustedEmptiesFiveHour(double p5Used, double p7Used, double expected)
         => Assert.Equal(expected, Manager.EffectiveP5Used(p5Used, p7Used));
 
+    [Theory]
+    [InlineData(false, 10, 0)]
+    [InlineData(true, 10, 0)]
+    [InlineData(false, -1, 0)]
+    [InlineData(false, 0, -1)]
+    public void EffectiveSubscriptionEnd_UsesActualCancelTimeWhenEarlier(bool renew, int cancelOffsetHours, int expireOffsetHours)
+    {
+        var t0 = new DateTime(2026, 12, 27, 11, 45, 0, DateTimeKind.Local);
+        var cancellations = cancelOffsetHours >= 0 ? t0.AddHours(cancelOffsetHours) : DateTime.MinValue;
+        var expires = expireOffsetHours >= 0 ? t0.AddHours(expireOffsetHours) : DateTime.MinValue;
+        var expected = !renew && cancellations != DateTime.MinValue && (expires == DateTime.MinValue || cancellations < expires)
+            ? cancellations : expires;
+        Assert.Equal(expected, Manager.EffectiveSubscriptionEnd(expires, cancellations, renew));
+    }
+
     // ---------- 文件读写 ----------
     [Fact]
     public void WriteAuth_ReadAuth_AtomicRoundTrip()

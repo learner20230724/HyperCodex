@@ -9,7 +9,7 @@
     <RootNamespace>HyperCodex</RootNamespace>
     <Product>HyperCodex</Product>
     <AssemblyTitle>HyperCodex</AssemblyTitle>
-    <Version>0.5.10</Version>
+    <Version>0.5.11</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <FileVersion>$(Version)</FileVersion>
     <InformationalVersion>$(Version)</InformationalVersion>

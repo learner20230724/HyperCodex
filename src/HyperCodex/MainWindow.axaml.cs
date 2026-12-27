@@ -490,7 +490,8 @@ public partial class MainWindow : Window
                 {
                     double daysLeft = (si.Expires - DateTime.Now).TotalDays;
                     row.SubDate = si.Expires.ToString("MM-dd HH:mm");
-                    if (daysLeft < 0) { row.SubNote = "已过期"; row.SubNoteColor = UiTheme.Danger; }
+                    bool ended = daysLeft < 0 || (!si.Active && !si.WillRenew);
+                    if (ended) { row.SubNote = "已过期"; row.SubNoteColor = UiTheme.Danger; }
                     else if (!si.WillRenew)
                     {
                         row.SubNote = "到期不续 · 剩" + (int)Math.Ceiling(daysLeft) + "天";
