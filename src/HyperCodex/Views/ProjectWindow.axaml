@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="HyperCodex.Views.ProjectWindow"
+        Title="HyperCodex · 本机项目" Width="540" Height="724"
+        MinWidth="400" MinHeight="460" WindowStartupLocation="CenterScreen"
+        Background="#11161B" Foreground="#E7EDF2" FontSize="14"
+        FontFamily="Microsoft YaHei UI, PingFang SC, Noto Sans CJK SC">
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center"
+                                          Foreground="{TemplateBinding Foreground}" FontSize="{TemplateBinding FontSize}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          FontWeight="{TemplateBinding FontWeight}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button:focus-visible"><Setter Property="BorderBrush" Value="#71DDB5"/></Style>
+        <Style Selector="Button.project">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Background" Value="#1B232B"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="MinHeight" Value="56"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,9"/>
+        </Style>
+        <Style Selector="Button.project:pointerover">
+            <Setter Property="Background" Value="#263941"/>
+        </Style>
+        <Style Selector="Button.project:disabled"><Setter Property="Opacity" Value="0.7"/></Style>
+    </Window.Styles>
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" Margin="20,18,20,12">
+        <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="本机项目" FontSize="24" FontWeight="SemiBold"/>
+                <TextBlock Text="未读优先，再按最近更新排列" FontSize="12" Foreground="#A5B7C5" Margin="0,4,0,0"/>
+            </StackPanel>
+            <Button x:Name="Help" Grid.Column="1" Content="引导" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <Button x:Name="Reload" Grid.Column="2" Content="刷新" VerticalAlignment="Center"/>
+        </Grid>
+        <Border Grid.Row="1" x:Name="Guide" IsVisible="False" CornerRadius="8" Padding="12"
+                Background="#173A35" Margin="0,0,0,12">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="Hint" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="#C3F5E7"/>
+                <Button x:Name="Skip" Grid.Column="1" Content="退出引导" Margin="10,0,0,0"/>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="2" x:Name="Picker" ColumnDefinitions="Auto,*" Margin="0,0,0,10">
+            <TextBlock VerticalAlignment="Center" Text="分区来源" Margin="0,0,12,0"/>
+            <ComboBox x:Name="Profiles" Grid.Column="1" HorizontalAlignment="Stretch" MaxDropDownHeight="240"/>
+        </Grid>
+        <TextBox Grid.Row="3" x:Name="Search" PlaceholderText="搜索分区、项目或文件夹" Margin="0,0,0,6"/>
+        <ScrollViewer Grid.Row="4" x:Name="Scroller" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="Rows" Spacing="4" Margin="0,0,6,0"/>
+        </ScrollViewer>
+        <TextBlock Grid.Row="5" x:Name="Summary" TextWrapping="Wrap" Foreground="#A5B7C5"
+                   Margin="0,12,0,0" FontSize="12"/>
+    </Grid>
+</Window>

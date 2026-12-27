@@ -24,6 +24,12 @@ class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        if (args.Contains("--projects", StringComparer.OrdinalIgnoreCase))
+        {
+            if (args is not ["--projects"]) return 2;
+            BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+            return 0;
+        }
         var nogui = args.Any(a => a.Equals("--nogui", StringComparison.OrdinalIgnoreCase));
         var collect = args.Any(a => a.Equals("--collect", StringComparison.OrdinalIgnoreCase));
         var debug = args.Any(a => a.Equals("--debug", StringComparison.OrdinalIgnoreCase));

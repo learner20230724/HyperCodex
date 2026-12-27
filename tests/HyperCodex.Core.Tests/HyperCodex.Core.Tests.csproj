@@ -16,6 +16,7 @@
 
   <!-- 直接链接 Core 纯逻辑源码（不含 Avalonia 依赖的 Theme.cs），测的就是产品代码本身 -->
   <ItemGroup>
+    <Compile Include="..\..\src\HyperCodex\Core\ProjectShelf.cs" Link="Core\ProjectShelf.cs" />
     <Compile Include="..\..\src\HyperCodex\Core\Json.cs" Link="Core\Json.cs" />
     <Compile Include="..\..\src\HyperCodex\Core\Manager.cs" Link="Core\Manager.cs" />
     <Compile Include="..\..\src\HyperCodex\Core\Platform.cs" Link="Core\Platform.cs" />
